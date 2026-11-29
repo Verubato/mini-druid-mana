@@ -79,6 +79,11 @@ local function UpdateManaText(mana, maxMana)
 end
 
 local function UpdateManaBar()
+	-- Only druids have the bar, but the settings panel updates for every class.
+	if not container then
+		return
+	end
+
 	local mana = UnitPower("player", powerTypeMana)
 	local maxMana = UnitPowerMax("player", powerTypeMana)
 
@@ -295,6 +300,11 @@ local function GetFiveSecondBar()
 	if blizzardManaBar and blizzardManaBar:IsShown() then
 		return blizzardManaBar
 	end
+	-- Rage and energy bars have no five second rule.
+	if UnitPowerType("player") ~= powerTypeMana then
+		return nil
+	end
+
 	-- The newer player frame layout has no PlayerFrameManaBar global.
 	return PlayerFrameManaBar or (PlayerFrame and PlayerFrame.manabar)
 end
@@ -310,8 +320,14 @@ local function OnFiveSecondUpdate()
 	local remaining = fiveSecondEnd - GetTime()
 	local bar = GetFiveSecondBar()
 
-	if remaining <= 0 or not bar then
+	if remaining <= 0 then
 		StopFiveSecondRule()
+		return
+	end
+
+	-- A form shift can change the power type a moment before the druid bar shows.
+	if not bar then
+		fiveSecondFrame:Hide()
 		return
 	end
 
@@ -407,6 +423,9 @@ local function Init()
 	local druidClassId = 11
 
 	if classId ~= druidClassId then
+		InitFiveSecondRule()
+		-- Init must run once, or every loading screen builds another marker.
+		frame:UnregisterEvent("PLAYER_ENTERING_WORLD")
 		return
 	end
 

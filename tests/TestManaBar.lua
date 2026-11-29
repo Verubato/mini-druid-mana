@@ -890,6 +890,74 @@ fw.describe("MiniDruidMana - five second rule", function()
 		fw.eq(Marker():GetParent(), _G.PlayerFrame.manabar, "the marker sits on PlayerFrame.manabar")
 	end)
 
+	fw.it("listens for casts as a non-druid and puts the countdown on the player mana bar", function()
+		local context = harness.Load("MiniDruidMana")
+		_G.WOW_PROJECT_ID = _G.WOW_PROJECT_CLASSIC
+		_G.PlayerFrameManaBar = CreateFrame("StatusBar")
+		harness.Login(context)
+
+		fw.is_nil(Container(), "the druid mana bar is still druid only")
+		fw.eq(CastWithCost(50), 1, "listening for casts")
+		fw.eq(Marker():GetParent(), _G.PlayerFrameManaBar, "the marker sits on the player mana bar")
+		fw.truthy(Marker():IsShown(), "the marker is up")
+	end)
+
+	fw.it("does not show the countdown while the power type is not mana", function()
+		local context = harness.Load("MiniDruidMana")
+		_G.WOW_PROJECT_ID = _G.WOW_PROJECT_CLASSIC
+		_G.PlayerFrameManaBar = CreateFrame("StatusBar")
+		harness.Login(context)
+		_G.UnitPowerType = function()
+			return _G.Enum.PowerType.Mana + 1
+		end
+
+		CastWithCost(50)
+
+		fw.falsy(Marker():IsShown(), "no marker on a rage or energy bar")
+	end)
+
+	fw.it("stops listening for casts as a non-druid when turned off", function()
+		local context = harness.Load("MiniDruidMana")
+		_G.WOW_PROJECT_ID = _G.WOW_PROJECT_CLASSIC
+		harness.Login(context)
+		fw.eq(CastWithCost(50), 1, "listening before the toggle")
+
+		SetEnabled(context, false)
+
+		fw.eq(CastWithCost(50), 0, "no frame registered for UNIT_SPELLCAST_SUCCEEDED")
+	end)
+
+	fw.it("builds one cast listener for a non-druid however many loading screens pass", function()
+		local context = harness.Load("MiniDruidMana")
+		_G.WOW_PROJECT_ID = _G.WOW_PROJECT_CLASSIC
+		harness.Login(context)
+
+		WowMock.FireEvent("PLAYER_ENTERING_WORLD")
+
+		fw.eq(CastWithCost(50), 1, "one frame registered for UNIT_SPELLCAST_SUCCEEDED")
+	end)
+
+	fw.it("keeps the countdown when a form shift changes power before the bar shows", function()
+		LoadAsDruid(function()
+			_G.WOW_PROJECT_ID = _G.WOW_PROJECT_CLASSIC
+		end)
+		SetPowerType(_G.Enum.PowerType.Mana)
+		_G.UnitPowerType = function()
+			return _G.Enum.PowerType.Mana + 1
+		end
+
+		CastWithCost(50)
+		local countdown = Marker()
+		fw.falsy(countdown:IsShown(), "nothing to sit on yet")
+
+		SetPowerType(_G.Enum.PowerType.Mana + 1)
+		WowMock.AdvanceTime(1)
+		WowMock.RunOnUpdate(0.1)
+
+		fw.eq(countdown:GetParent(), Container().ManaBar, "the marker moves to the druid bar")
+		fw.truthy(countdown:IsShown(), "the countdown survives the shift")
+	end)
+
 	fw.it("does not listen for casts on retail", function()
 		LoadAsDruid()
 
