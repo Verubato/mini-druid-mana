@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0
+
+The five second rule marker now works for every class that uses mana, and sits on the player frame's own mana bar.
+
 ## 1.7.1
 
 On Classic Forever the mana bar now lines up with the bars above it, and the red in-combat highlight on the player frame now fits around it.

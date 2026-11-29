@@ -1,12 +1,13 @@
 # MiniDruidMana - bot reference
 
-Version 1.7.1. Interface versions: 120105, 120100, 16001, 50504, 40402, 38002, 38000,
+Version 1.8.0. Interface versions: 120105, 120100, 16001, 50504, 40402, 38002, 38000,
 30405, 20506, 11509 (retail plus the classic client lines).
 Saved variables: MiniDruidManaDB (account-wide).
 
 ## What it does
 
-For druids only: shows a small extra mana bar attached below the default
+The five second rule marker works for every mana class. The rest is for
+druids only: shows a small extra mana bar attached below the default
 player frame's power bar while you are in a form whose power is not mana
 (cat, bear, moonkin, etc.), so you can watch your mana while shapeshifted.
 Useful for stealth drinking, deciding whether you can shift out to heal, and
@@ -14,8 +15,8 @@ classic powershifting.
 
 ## How it works
 
-- Loads only if the character is a druid (class check at login); on any other
-  class the addon registers nothing.
+- The extra mana bar loads only if the character is a druid (class check at
+  login). Other classes get only the five second rule marker.
 - The bar shows whenever UnitPowerType("player") is not mana and hides when
   your primary power is mana (caster form / Restoration).
 - Anchored below the default PlayerFrame mana bar (handles both the classic
@@ -33,9 +34,10 @@ classic powershifting.
   points down 5 pixels so the bar does not overlap it.
 - On Classic Era, Burning Crusade, Wrath Classic, and Classic Forever only, a thin marker
   sweeps across the mana bar for five seconds after a cast that costs mana,
-  with the seconds left beneath it (the five second rule). It sits on the
-  addon's bar when shown, else Blizzard's alternate mana bar, else the
-  player frame's mana bar. Retail, Cata, and Mists have no such rule.
+  with the seconds left beneath it (the five second rule). This works for
+  every class that uses mana. It sits on the addon's bar when shown, else
+  Blizzard's alternate mana bar, else the player frame's mana bar, and never
+  on a rage or energy bar. Retail, Cata, and Mists have no such rule.
 - Updates on power changes, shapeshift form changes, entering world, Status Text setting changes, and hover.
 
 ## Settings
