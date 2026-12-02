@@ -1,6 +1,6 @@
 # MiniDruidMana - bot reference
 
-Version 1.8.0. Interface versions: 120105, 120100, 16001, 50504, 40402, 38002, 38000,
+Version 1.8.1. Interface versions: 120107, 120105, 120100, 16001, 50504, 40402, 38002, 38000,
 30405, 20506, 11509 (retail plus the classic client lines).
 Saved variables: MiniDruidManaDB (account-wide).
 

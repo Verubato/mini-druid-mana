@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1
+
+Updated for patch 12.1.7.
+
 ## 1.8.0
 
 The five second rule marker now works for every class that uses mana, and sits on the player frame's own mana bar.
