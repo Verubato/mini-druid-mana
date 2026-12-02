@@ -5,7 +5,7 @@ local frame
 local container
 local powerTypeMana = (Enum and Enum.PowerType and Enum.PowerType.Mana) or 0
 local font = {
-	File = "Fonts\\FRIZQT__.TTF",
+	File = STANDARD_TEXT_FONT,
 	Size = 8,
 	Flags = "OUTLINE",
 }
