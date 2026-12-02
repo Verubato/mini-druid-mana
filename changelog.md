@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.2
+
+Text now uses the game client's default font, so it shows correctly in every game language.
+
 ## 1.8.1
 
 Updated for patch 12.1.7.
